@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mint" data-font="sans" data-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedStock — Home Medicine Stock Tracker</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: 'var(--brand-50)',
+              100: 'var(--brand-100)',
+              200: 'var(--brand-200)',
+              500: 'var(--brand-500)',
+              600: 'var(--brand-600)',
+              700: 'var(--brand-700)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==================== THEME VARIABLES ==================== */
+    :root,
+    [data-theme="mint"] {
+      --bg-page: #F5FBF8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAF4F0;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border-color: #D8E9E2;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --brand-50: #ECFDF5;
+      --brand-100: #D1FAE5;
+      --brand-200: #A7F3D0;
+      --brand-500: #10B981;
+      --brand-600: #059669;
+      --brand-700: #047857;
+    }
+
+    [data-theme="cream"] {
+      --bg-page: #FDF8F0;
+      --bg-surface: #FFFDF9;
+      --bg-subtle: #F4EBDD;
+      --bg-header: rgba(255, 253, 249, 0.94);
+      --border-color: #E8D9C5;
+      --text-main: #292524;
+      --text-muted: #78716C;
+      --brand-50: #FFFBEB;
+      --brand-100: #FEF3C7;
+      --brand-200: #FDE68A;
+      --brand-500: #D97706;
+      --brand-600: #B45309;
+      --brand-700: #92400E;
+    }
+
+    [data-theme="ocean"] {
+      --bg-page: #F3F8FE;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E6F0FC;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border-color: #CFE0F7;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --brand-50: #EFF6FF;
+      --brand-100: #DBEAFE;
+      --brand-200: #BFDBFE;
+      --brand-500: #3B82F6;
+      --brand-600: #2563EB;
+      --brand-700: #1D4ED8;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-surface: #151F32;
+      --bg-subtle: #0F172A;
+      --bg-header: rgba(15, 23, 42, 0.95);
+      --border-color: #28364F;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --brand-50: rgba(16, 185, 129, 0.14);
+      --brand-100: rgba(16, 185, 129, 0.24);
+      --brand-200: rgba(16, 185, 129, 0.36);
+      --brand-500: #34D399;
+      --brand-600: #10B981;
+      --brand-700: #6EE7B7;
+    }
+
+    /* ==================== FONT FAMILIES & SIZES ==================== */
+    [data-font="sans"] body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    [data-font="serif"] body {
+      font-family: Georgia, 'Cambria', 'Times New Roman', Times, serif;
+    }
+    [data-font="rounded"] body {
+      font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Quicksand', 'Segoe UI', sans-serif;
+    }
+
+    html[data-size="sm"] { font-size: 14px; }
+    html[data-size="md"] { font-size: 16px; }
+    html[data-size="lg"] { font-size: 18px; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: var(--bg-header) !important;
+      border-color: var(--border-color) !important;
+    }
+
+    /* Theme Surface & Dark Mode Overrides */
+    [data-theme="cream"] .bg-white,
+    [data-theme="ocean"] .bg-white { background-color: var(--bg-surface); }
+    [data-theme="cream"] .bg-slate-100,
+    [data-theme="ocean"] .bg-slate-100,
+    [data-theme="mint"] .bg-slate-100 { background-color: var(--bg-subtle); }
+
+    [data-theme="dark"] .bg-white { background-color: var(--bg-surface) !important; }
+    [data-theme="dark"] .bg-slate-50,
+    [data-theme="dark"] .bg-slate-50\/70,
+    [data-theme="dark"] .bg-slate-100 { background-color: var(--bg-subtle) !important; }
+    [data-theme="dark"] .text-slate-900,
+    [data-theme="dark"] .text-slate-800 { color: #F8FAFC !important; }
+    [data-theme="dark"] .text-slate-700,
+    [data-theme="dark"] .text-slate-600 { color: #CBD5E1 !important; }
+    [data-theme="dark"] .text-slate-500,
+    [data-theme="dark"] .text-slate-400 { color: #94A3B8 !important; }
+    [data-theme="dark"] .border-slate-200,
+    [data-theme="dark"] .border-slate-200\/90,
+    [data-theme="dark"] .border-slate-100,
+    [data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--border-color) !important;
+    }
+    [data-theme="dark"] input,
+    [data-theme="dark"] select {
+      background-color: #0F172A !important;
+      color: #F8FAFC !important;
+      border-color: #334155 !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+    /* Toast Animation */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-enter { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* ==================== SIMPLE HORIZONTAL SLIDE TRANSITION ==================== */
+    @keyframes slideInNext {
+      0% { opacity: 0; transform: translateX(28px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInPrev {
+      0% { opacity: 0; transform: translateX(-28px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .animate-slide-next { animation: slideInNext 0.2s ease-out forwards; }
+    .animate-slide-prev { animation: slideInPrev 0.2s ease-out forwards; }
+
+    /* ==================== SPLASH SCREEN ANIMATIONS & CSS FAILSAFE ==================== */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.13); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.08); }
+      70% { transform: scale(1); }
+    }
+    .animate-heartbeat {
+      transform-origin: 60px 42px;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes rippleOut {
+      0% { transform: scale(0.85); opacity: 0.55; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .splash-ripple { animation: rippleOut 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .splash-ripple-delay { animation: rippleOut 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s infinite; }
+
+    @keyframes progressFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .splash-progress-bar { animation: progressFill 2.1s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+    @keyframes splashFailsafeHide {
+      0%, 88% { opacity: 1; visibility: visible; pointer-events: auto; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    #splashScreen.splash-active {
+      display: flex;
+      animation: splashFailsafeHide 3.2s ease forwards;
+    }
+    #splashScreen {
+      transition: opacity 0.38s ease, transform 0.38s ease, visibility 0.38s ease;
+    }
+    #splashScreen.splash-fading {
+      opacity: 0 !important;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    #splashScreen.splash-gone {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+
+  <!-- ==================== 1. ANIMATED SPLASH SCREEN ==================== -->
+  <div
+    id="splashScreen"
+    class="splash-active fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white px-6 select-none overflow-hidden"
+    role="dialog"
+    aria-label="MedStock Starting Screen"
+  >
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full bg-teal-400/15 blur-3xl"></div>
+    </div>
+
+    <!-- Centerpiece Emblem: Bold Two Cradling Hands Holding a Glowing Heart -->
+    <div class="relative flex items-center justify-center mb-7">
+      <div class="splash-ripple absolute w-40 h-40 rounded-full border border-teal-300/40"></div>
+      <div class="splash-ripple-delay absolute w-40 h-40 rounded-full border border-rose-300/35"></div>
+
+      <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-white/10 backdrop-blur-md border border-white/25 shadow-2xl shadow-teal-950/60 flex items-center justify-center">
+        <svg class="w-32 h-32 sm:w-36 sm:h-36 drop-shadow-xl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="splashHeartGrad" x1="36" y1="18" x2="84" y2="66" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FB7185" />
+              <stop offset="50%" stop-color="#F43F5E" />
+              <stop offset="100%" stop-color="#E11D48" />
+            </linearGradient>
+            <filter id="splashHeartGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="splashHandL" x1="12" y1="46" x2="58" y2="104" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#E2FBF7" />
+            </linearGradient>
+            <linearGradient id="splashHandR" x1="108" y1="46" x2="62" y2="104" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#E2FBF7" />
+            </linearGradient>
+          </defs>
+
+          <!-- Heart with Heartbeat Pulse -->
+          <g class="animate-heartbeat" filter="url(#splashHeartGlow)">
+            <path d="M60 63C60 63 36.5 48.8 36.5 33.8C36.5 26.1 42.4 20.5 49.7 20.5C54.3 20.5 58.1 22.9 60 26.3C61.9 22.9 65.7 20.5 70.3 20.5C77.6 20.5 83.5 26.1 83.5 33.8C83.5 48.8 60 63 60 63Z" fill="url(#splashHeartGrad)" stroke="#9F1239" stroke-width="1.8" />
+            <path d="M44 30.5C44.9 27.2 47.7 25.2 51 25.2" stroke="white" stroke-opacity="0.8" stroke-width="2.6" stroke-linecap="round" />
+          </g>
+
+          <!-- Left Bold Cradling Hand -->
+          <path
+            d="M14.5 50.5C12.1 51.7 11.1 54.6 12.2 57.1L22.8 80.5C27.2 90.3 36.4 97.3 47.2 99.1L56.9 100.6C59.0 100.9 60.8 99.1 60.4 97.0C59.8 92.9 56.7 89.7 52.6 88.9L42.6 86.7C36.3 85.4 31.2 80.9 28.9 74.9L26.2 67.8L35.9 74.6C37.9 76.0 40.7 75.5 42.0 73.4C43.2 71.5 42.7 68.8 40.7 67.5L28.1 58.7C26.8 57.8 25.7 56.4 25.1 54.9L23.0 50.0C21.8 47.4 17.3 49.1 14.5 50.5Z"
+            fill="url(#splashHandL)"
+            stroke="#0D9488"
+            stroke-width="2.8"
+            stroke-linejoin="round"
+          />
+
+          <!-- Right Bold Cradling Hand -->
+          <path
+            d="M105.5 50.5C107.9 51.7 108.9 54.6 107.8 57.1L97.2 80.5C92.8 90.3 83.6 97.3 72.8 99.1L63.1 100.6C61.0 100.9 59.2 99.1 59.6 97.0C60.2 92.9 63.3 89.7 67.4 88.9L77.4 86.7C83.7 85.4 88.8 80.9 91.1 74.9L93.8 67.8L84.1 74.6C82.1 76.0 79.3 75.5 78.0 73.4C76.8 71.5 77.3 68.8 79.3 67.5L91.9 58.7C93.2 57.8 94.3 56.4 94.9 54.9L97.0 50.0C98.2 47.4 102.7 49.1 105.5 50.5Z"
+            fill="url(#splashHandR)"
+            stroke="#0D9488"
+            stroke-width="2.8"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <div class="relative text-center space-y-1.5">
+      <h1 id="splashAppName" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">MedStock</h1>
+      <p class="text-sm sm:text-base text-teal-200/90 font-medium tracking-wide">Home Medicine Stock Tracker</p>
+    </div>
+
+    <div class="relative mt-9 w-56 sm:w-64">
+      <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+        <div id="splashProgressBar" class="splash-progress-bar h-full rounded-full bg-gradient-to-r from-teal-300 via-emerald-300 to-rose-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INDEPENDENT FAILSAFE SPLASH CONTROLLER -->
+  <script>
+    (function () {
+      'use strict';
+      var fadeTimer = null;
+      var hideTimer = null;
+
+      function dismissSplash() {
+        var el = document.getElementById('splashScreen');
+        if (!el) return;
+        el.classList.remove('splash-active');
+        el.classList.add('splash-fading');
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+          el.classList.add('splash-gone');
+        }, 400);
+      }
+
+      function playSplash() {
+        var el = document.getElementById('splashScreen');
+        var bar = document.getElementById('splashProgressBar');
+        if (!el) return;
+        if (fadeTimer) clearTimeout(fadeTimer);
+        if (hideTimer) clearTimeout(hideTimer);
+
+        el.classList.remove('splash-gone', 'splash-fading', 'splash-active');
+        void el.offsetWidth;
+        el.classList.add('splash-active');
+
+        if (bar) {
+          bar.classList.remove('splash-progress-bar');
+          void bar.offsetWidth;
+          bar.classList.add('splash-progress-bar');
+        }
+
+        fadeTimer = setTimeout(dismissSplash, 2200);
+      }
+
+      window.MedStockSplash = { play: playSplash, dismiss: dismissSplash };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', playSplash);
+      } else {
+        playSplash();
+      }
+    })();
+  </script>
+
+  <!-- ==================== 2. STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b shadow-xs">
+    <div class="max-w-3xl mx-auto px-4 pt-3 pb-3">
+      <div class="grid grid-cols-3 items-start gap-2">
+        <!-- Left: +1 Day Simulator -->
+        <div class="flex items-center justify-start pt-1">
+          <button
+            id="btnSimulateDay"
+            type="button"
+            title="Advance 1 day to test catch-up deduction & alerts"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 active:scale-95 transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+            </svg>
+            <span>+1 Day</span>
+          </button>
+        </div>
+
+        <!-- Center: High-Visibility Icon Directly Above App Name -->
+        <div class="flex flex-col items-center text-center">
+          <button
+            id="btnReplaySplash"
+            type="button"
+            title="Replay Starting Screen"
+            aria-label="Replay Starting Screen"
+            class="group flex flex-col items-center focus:outline-none active:scale-95 transition"
+          >
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-700 flex items-center justify-center shadow-md ring-1 ring-emerald-900/20 group-hover:brightness-110 transition">
+              <svg class="w-10 h-10" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M60 63C60 63 36.5 48.8 36.5 33.8C36.5 26.1 42.4 20.5 49.7 20.5C54.3 20.5 58.1 22.9 60 26.3C61.9 22.9 65.7 20.5 70.3 20.5C77.6 20.5 83.5 26.1 83.5 33.8C83.5 48.8 60 63 60 63Z" fill="#F43F5E" stroke="#9F1239" stroke-width="2.2" />
+                <path
+                  d="M14.5 50.5C12.1 51.7 11.1 54.6 12.2 57.1L22.8 80.5C27.2 90.3 36.4 97.3 47.2 99.1L56.9 100.6C59.0 100.9 60.8 99.1 60.4 97.0C59.8 92.9 56.7 89.7 52.6 88.9L42.6 86.7C36.3 85.4 31.2 80.9 28.9 74.9L26.2 67.8L35.9 74.6C37.9 76.0 40.7 75.5 42.0 73.4C43.2 71.5 42.7 68.8 40.7 67.5L28.1 58.7C26.8 57.8 25.7 56.4 25.1 54.9L23.0 50.0C21.8 47.4 17.3 49.1 14.5 50.5Z"
+                  fill="#FFFFFF"
+                  stroke="#0D9488"
+                  stroke-width="3.2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M105.5 50.5C107.9 51.7 108.9 54.6 107.8 57.1L97.2 80.5C92.8 90.3 83.6 97.3 72.8 99.1L63.1 100.6C61.0 100.9 59.2 99.1 59.6 97.0C60.2 92.9 63.3 89.7 67.4 88.9L77.4 86.7C83.7 85.4 88.8 80.9 91.1 74.9L93.8 67.8L84.1 74.6C82.1 76.0 79.3 75.5 78.0 73.4C76.8 71.5 77.3 68.8 79.3 67.5L91.9 58.7C93.2 57.8 94.3 56.4 94.9 54.9L97.0 50.0C98.2 47.4 102.7 49.1 105.5 50.5Z"
+                  fill="#FFFFFF"
+                  stroke="#0D9488"
+                  stroke-width="3.2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="mt-1 flex items-center justify-center gap-1.5">
+              <h1 id="headerAppName" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">MedStock</h1>
+              <span id="simBadge" class="hidden text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700">Sim</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Right: Settings Gear Button -->
+        <div class="flex items-center justify-end pt-1">
+          <button
+            id="btnSettings"
+            type="button"
+            title="Settings"
+            aria-label="Open Settings"
+            class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 active:scale-95 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Current Date & Time -->
+      <p id="liveClock" class="mt-1 text-center text-xs text-slate-500 font-medium">Loading date &amp; time...</p>
+
+      <!-- Navigation Tabs (Overall | Papaji | Mummy) -->
+      <div class="mt-2.5 grid grid-cols-3 bg-slate-100 p-1 rounded-xl gap-1">
+        <button data-tab="overall" type="button" class="tab-btn py-2 text-sm font-semibold rounded-lg flex items-center justify-center gap-1.5 transition">
+          <span>Overall</span>
+          <span id="countOverall" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600">0</span>
+        </button>
+        <button data-tab="papa" type="button" class="tab-btn py-2 text-sm font-semibold rounded-lg flex items-center justify-center gap-1.5 transition">
+          <span id="tabLabelPapa">Papaji</span>
+          <span id="countPapa" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600">0</span>
+        </button>
+        <button data-tab="mummy" type="button" class="tab-btn py-2 text-sm font-semibold rounded-lg flex items-center justify-center gap-1.5 transition">
+          <span id="tabLabelMummy">Mummy</span>
+          <span id="countMummy" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. MAIN SWIPEABLE CONTENT AREA ==================== -->
+  <div id="swipeArea" class="min-h-[calc(100vh-190px)]">
+    <main id="pageContent" class="max-w-3xl mx-auto px-4 pt-3.5 space-y-4">
+
+      <!-- Swipe Hint & Page Indicator Dots -->
+      <div class="flex items-center justify-between text-[11px] text-slate-400 px-1 select-none">
+        <span class="inline-flex items-center gap-1">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          Swipe left or right
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </span>
+        <div class="flex items-center gap-1.5" aria-label="Current tab indicator">
+          <span data-dot="overall" class="page-dot h-1.5 rounded-full transition-all duration-300"></span>
+          <span data-dot="papa" class="page-dot h-1.5 rounded-full transition-all duration-300"></span>
+          <span data-dot="mummy" class="page-dot h-1.5 rounded-full transition-all duration-300"></span>
+        </div>
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <section class="grid grid-cols-4 gap-2">
+        <div class="bg-white rounded-xl border border-slate-200 p-2.5 text-center shadow-xs">
+          <p id="statTotal" class="text-lg font-extrabold text-slate-900 leading-tight">0</p>
+          <p class="text-[10px] font-semibold text-slate-500 mt-0.5">Total</p>
+        </div>
+        <div class="bg-white rounded-xl border border-emerald-200 p-2.5 text-center shadow-xs">
+          <p id="statInStock" class="text-lg font-extrabold text-emerald-600 leading-tight">0</p>
+          <p class="text-[10px] font-semibold text-emerald-700 mt-0.5">In Stock</p>
+        </div>
+        <div class="bg-white rounded-xl border border-amber-200 p-2.5 text-center shadow-xs">
+          <p id="statAlert" class="text-lg font-extrabold text-amber-600 leading-tight">0</p>
+          <p id="statAlertLabel" class="text-[10px] font-semibold text-amber-700 mt-0.5">7-Day Alert</p>
+        </div>
+        <div class="bg-white rounded-xl border border-rose-200 p-2.5 text-center shadow-xs">
+          <p id="statCritical" class="text-lg font-extrabold text-rose-600 leading-tight">0</p>
+          <p id="statCriticalLabel" class="text-[10px] font-semibold text-rose-700 mt-0.5">Critical/Out</p>
+        </div>
+      </section>
+
+      <!-- Low-Stock Alert Banner (Collapsible) -->
+      <section id="alertCenter" class="hidden rounded-2xl border overflow-hidden shadow-xs bg-white">
+        <button id="toggleAlertsBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50/70 hover:bg-slate-50 transition">
+          <div class="flex items-center gap-2.5">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-600"></span>
+            </span>
+            <span class="font-semibold text-sm text-slate-900">Low Stock Alerts</span>
+            <span id="alertCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">0</span>
+          </div>
+          <svg id="alertChevron" class="w-4 h-4 text-slate-500 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="alertList" class="divide-y divide-slate-100 px-4 py-1"></div>
+      </section>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search medicine name..."
+          class="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition"
+        />
+      </div>
+
+      <!-- Medicine Cards Container -->
+      <section id="medicineList" class="space-y-3"></section>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-dashed border-slate-300">
+        <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <h3 class="text-sm font-semibold text-slate-800">No medicines found</h3>
+        <p class="text-xs text-slate-500 mt-1">Tap "+ Add Medicine" below to add one to this list.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Floating Add Medicine Button -->
+  <div class="fixed bottom-5 right-5 z-30">
+    <button
+      id="btnAddMedicine"
+      type="button"
+      class="flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-brand-600/30 active:scale-95 transition"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+      </svg>
+      <span>Add Medicine</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Add / Edit Medicine Modal -->
+  <div id="medModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h2 id="medModalTitle" class="text-base font-bold text-slate-900">Add Medicine</h2>
+        <button data-close-modal="medModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="medForm" class="p-5 overflow-y-auto space-y-4">
+        <input type="hidden" id="fieldId" />
+
+        <!-- Profile & Name -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="fieldProfile" class="block text-xs font-semibold text-slate-600 mb-1">For Whom *</label>
+            <select id="fieldProfile" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600">
+              <option id="optProfilePapa" value="papa">Papaji</option>
+              <option id="optProfileMummy" value="mummy">Mummy</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="fieldName" class="block text-xs font-semibold text-slate-600 mb-1">Medicine Name *</label>
+            <input id="fieldName" type="text" required placeholder="e.g. Rosave 10" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+          </div>
+        </div>
+
+        <!-- Purpose & Type -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fieldPurpose" class="block text-xs font-semibold text-slate-600 mb-1">Medicine is For (Condition)</label>
+            <input id="fieldPurpose" type="text" placeholder="e.g. Cholesterol, BP, Diabetes" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+            <p class="text-[11px] text-slate-400 mt-1">Hidden in Overall tab; shown in profile tabs.</p>
+          </div>
+          <div>
+            <label for="fieldType" class="block text-xs font-semibold text-slate-600 mb-1">Medicine Type *</label>
+            <select id="fieldType" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600">
+              <option value="tablet">Tablet / Capsule</option>
+              <option value="syrup">Syrup (ml)</option>
+              <option value="drops">Drops (ml)</option>
+              <option value="injection">Injection (doses)</option>
+              <option value="sachet">Powder (sachets)</option>
+              <option value="ointment">Ointment (tubes)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pack Size & Current Stock -->
+        <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-100 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label id="lblPackSize" for="fieldPackSize" class="block text-xs font-semibold text-slate-700 mb-1">Tablets per Strip *</label>
+              <input id="fieldPackSize" type="number" min="1" step="any" required value="10" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+            </div>
+            <div>
+              <label id="lblTotalStock" for="fieldTotalStock" class="block text-xs font-semibold text-slate-700 mb-1">Current Total Tablets *</label>
+              <input id="fieldTotalStock" type="number" min="0" step="any" required value="10" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+            </div>
+          </div>
+          <p id="packPreview" class="text-xs font-semibold text-brand-700">Display preview: 1 strip · 0 tabs</p>
+        </div>
+
+        <!-- Schedule Mode (Daily vs SOS) -->
+        <div>
+          <label for="fieldSchedule" class="block text-xs font-semibold text-slate-600 mb-1">Schedule Type *</label>
+          <select id="fieldSchedule" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600">
+            <option value="daily">Daily Auto-Deduct</option>
+            <option value="sos">SOS (As Needed / Manual Only)</option>
+          </select>
+        </div>
+
+        <!-- Daily Dosage Options (Hidden when SOS) -->
+        <div id="dailyDoseSection" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fieldFrequency" class="block text-xs font-semibold text-slate-600 mb-1">Daily Dosage *</label>
+            <select id="fieldFrequency" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600">
+              <option value="1">Once a day (1x)</option>
+              <option value="2">Twice a day (2x)</option>
+              <option value="3">Thrice a day (3x)</option>
+              <option value="0.5">Half a day (0.5x)</option>
+              <option value="custom">Custom daily dose</option>
+            </select>
+          </div>
+          <div id="customFreqWrap" class="hidden">
+            <label for="fieldCustomFreq" class="block text-xs font-semibold text-slate-600 mb-1">Custom Dose / Day *</label>
+            <input id="fieldCustomFreq" type="number" min="0.1" step="any" value="1" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+          </div>
+          <div id="dosePerIntakeWrap">
+            <label id="lblDosePerIntake" for="fieldDosePerIntake" class="block text-xs font-semibold text-slate-600 mb-1">Dose per Intake (tabs) *</label>
+            <input id="fieldDosePerIntake" type="number" min="0.1" step="any" value="1" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button data-close-modal="medModal" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm active:scale-95 transition">Save Medicine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Refill / Bought New Modal -->
+  <div id="restockModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Refill / Bought New</h2>
+          <p id="restockMedName" class="text-xs text-slate-500"></p>
+        </div>
+        <button data-close-modal="restockModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="restockForm" class="p-5 space-y-4">
+        <input type="hidden" id="restockMedId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="lblRestockPacks" for="restockPacks" class="block text-xs font-semibold text-slate-600 mb-1">Add Strips</label>
+            <input id="restockPacks" type="number" min="0" step="1" value="1" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+          </div>
+          <div>
+            <label id="lblRestockLoose" for="restockLoose" class="block text-xs font-semibold text-slate-600 mb-1">Add Loose Tablets</label>
+            <input id="restockLoose" type="number" min="0" step="any" value="0" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+          </div>
+        </div>
+        <p id="restockSummary" class="text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-2.5 rounded-xl border border-brand-100"></p>
+        <div class="flex items-center justify-end gap-2">
+          <button data-close-modal="restockModal" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white active:scale-95 transition">Save Refill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h2 class="text-base font-bold text-slate-900">Settings</h2>
+        <button data-close-modal="settingsModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-6">
+        <!-- Section 1: Profile Names -->
+        <section class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Profile Names</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="settingProfilePapa" class="block text-xs font-semibold text-slate-600 mb-1">Profile 1 Name</label>
+              <input id="settingProfilePapa" type="text" maxlength="16" value="Papaji" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+            </div>
+            <div>
+              <label for="settingProfileMummy" class="block text-xs font-semibold text-slate-600 mb-1">Profile 2 Name</label>
+              <input id="settingProfileMummy" type="text" maxlength="16" value="Mummy" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Auto-Deduction & Alert Days -->
+        <section class="space-y-3 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Auto-Deduction &amp; Alert Days</h3>
+          <div class="space-y-2.5">
+            <div>
+              <label for="settingDeductTime" class="block text-xs font-semibold text-slate-600 mb-1">Daily Deduct Time</label>
+              <input id="settingDeductTime" type="time" value="09:00" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="settingWarnDays" class="block text-xs font-semibold text-slate-600 mb-1">Alert (days)</label>
+                <input id="settingWarnDays" type="number" min="2" max="60" value="7" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+              </div>
+              <div>
+                <label for="settingCritDays" class="block text-xs font-semibold text-slate-600 mb-1">Critical (days)</label>
+                <input id="settingCritDays" type="number" min="1" max="30" value="3" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Appearance -->
+        <section class="space-y-3 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Appearance</h3>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-theme-choice="mint" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-emerald-500 transition text-left">
+              <span class="w-6 h-6 rounded-full bg-emerald-500 ring-2 ring-emerald-200 shrink-0"></span>
+              <span class="text-xs font-semibold text-slate-800">Fresh Mint</span>
+            </button>
+            <button type="button" data-theme-choice="cream" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 transition text-left">
+              <span class="w-6 h-6 rounded-full bg-amber-600 ring-2 ring-amber-200 shrink-0"></span>
+              <span class="text-xs font-semibold text-slate-800">Warm Cream</span>
+            </button>
+            <button type="button" data-theme-choice="ocean" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-blue-500 transition text-left">
+              <span class="w-6 h-6 rounded-full bg-blue-600 ring-2 ring-blue-200 shrink-0"></span>
+              <span class="text-xs font-semibold text-slate-800">Ocean Blue</span>
+            </button>
+            <button type="button" data-theme-choice="dark" class="theme-swatch flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 transition text-left">
+              <span class="w-6 h-6 rounded-full bg-slate-900 ring-2 ring-slate-500 shrink-0"></span>
+              <span class="text-xs font-semibold text-slate-800">Midnight Dark</span>
+            </button>
+          </div>
+
+          <div>
+            <label for="settingFontFamily" class="block text-xs font-semibold text-slate-600 mb-1.5">Font Family</label>
+            <select id="settingFontFamily" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600">
+              <option value="sans">Clean Sans</option>
+              <option value="serif">Classic Serif</option>
+              <option value="rounded">Modern Rounded</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="block text-xs font-semibold text-slate-600 mb-1.5">Font Size</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-size-choice="sm" class="size-btn py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">Small</button>
+              <button type="button" data-size-choice="md" class="size-btn py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">Medium</button>
+              <button type="button" data-size-choice="lg" class="size-btn py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">Large</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Reset App Data -->
+        <section class="space-y-2.5 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-rose-500">Reset App Data</h3>
+          <button
+            id="btnResetAppData"
+            type="button"
+            class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm active:scale-95 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>Reset App Data</span>
+          </button>
+
+          <div id="resetConfirmBox" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 space-y-2.5">
+            <p class="text-xs font-medium text-rose-800">
+              Are you sure? This will restore the original 12 base medicines and default settings.
+            </p>
+            <div class="flex items-center justify-end gap-2">
+              <button id="btnCancelReset" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50">Cancel</button>
+              <button id="btnConfirmReset" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700">Confirm Reset</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Constants & Storage Keys ----------
+      var STORAGE_KEY = 'medstock_home_v3';
+      var IDB_NAME = 'MedStockHomeDB';
+      var IDB_STORE = 'app_state';
+      var TAB_ORDER = ['overall', 'papa', 'mummy'];
+
+      var TYPE_CONFIG = {
+        tablet:    { label: 'Tablet / Capsule',  packSing: 'strip',   packPlur: 'strips',   unitSing: 'tab',    unitPlur: 'tabs',    defaultPack: 10 },
+        syrup:     { label: 'Syrup (ml)',        packSing: 'bottle',  packPlur: 'bottles',  unitSing: 'ml',     unitPlur: 'ml',      defaultPack: 200 },
+        drops:     { label: 'Drops (ml)',        packSing: 'bottle',  packPlur: 'bottles',  unitSing: 'ml',     unitPlur: 'ml',      defaultPack: 10 },
+        injection: { label: 'Injection (doses)', packSing: 'box',     packPlur: 'boxes',    unitSing: 'dose',   unitPlur: 'doses',   defaultPack: 5 },
+        sachet:    { label: 'Powder (sachets)',  packSing: 'box',     packPlur: 'boxes',    unitSing: 'sachet', unitPlur: 'sachets', defaultPack: 10 },
+        ointment:  { label: 'Ointment (tubes)',  packSing: 'box',     packPlur: 'boxes',    unitSing: 'tube',   unitPlur: 'tubes',   defaultPack: 1 }
+      };
+
+      var DEFAULT_SETTINGS = {
+        profileNames: { papa: 'Papaji', mummy: 'Mummy' },
+        deductTime: '09:00',
+        warnDays: 7,
+        critDays: 3,
+        theme: 'mint',
+        fontFamily: 'sans',
+        fontSize: 'md'
+      };
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      // ---------- Preloaded 12 Base Medicines ----------
+      function getBaseMedicines() {
+        return [
+          // Papaji (5)
+          { id: 'p_rosave',   profile: 'papa',  name: 'Rosave 10',           purpose: 'Cholesterol Control',            type: 'tablet', packSize: 15, schedule: 'daily', frequency: 1, dosePerIntake: 1, totalStock: 9 },
+          { id: 'p_syndopa',  profile: 'papa',  name: 'Syndopa CR 125',      purpose: "Parkinson's Management",         type: 'tablet', packSize: 10, schedule: 'daily', frequency: 2, dosePerIntake: 1, totalStock: 46 },
+          { id: 'p_sitara',   profile: 'papa',  name: 'Sitara',              purpose: 'Diabetes / Blood Sugar',         type: 'tablet', packSize: 10, schedule: 'daily', frequency: 1, dosePerIntake: 1, totalStock: 30 },
+          { id: 'p_clavam',   profile: 'papa',  name: 'Clavam 625',          purpose: 'Bacterial Infection (Antibiotic)', type: 'tablet', packSize: 10, schedule: 'sos', frequency: 0, dosePerIntake: 1, totalStock: 6 },
+          { id: 'p_dapanorm', profile: 'papa',  name: 'Dapanorm Trio Forte', purpose: 'Diabetes / Blood Sugar',         type: 'tablet', packSize: 10, schedule: 'daily', frequency: 1, dosePerIntake: 1, totalStock: 10 },
+
+          // Mummy (7)
+          { id: 'm_glucoryl', profile: 'mummy', name: 'Glucoryl-M2 Forte',   purpose: 'Diabetes / Blood Sugar',         type: 'tablet', packSize: 15, schedule: 'daily', frequency: 1, dosePerIntake: 1, totalStock: 53 },
+          { id: 'm_amlosafe', profile: 'mummy', name: 'Amlosafe AT',         purpose: 'Blood Pressure & Heart',         type: 'tablet', packSize: 15, schedule: 'daily', frequency: 1, dosePerIntake: 1, totalStock: 72 },
+          { id: 'm_dolo',     profile: 'mummy', name: 'Dolo-650',            purpose: 'Fever & Pain Relief',            type: 'tablet', packSize: 15, schedule: 'sos',   frequency: 0, dosePerIntake: 1, totalStock: 15 },
+          { id: 'm_aciloc',   profile: 'mummy', name: 'Aciloc',              purpose: 'Acidity & Heartburn',            type: 'tablet', packSize: 15, schedule: 'sos',   frequency: 0, dosePerIntake: 1, totalStock: 15 },
+          { id: 'm_pan40',    profile: 'mummy', name: 'Pan 40',              purpose: 'Acidity & Gastric Relief',       type: 'tablet', packSize: 20, schedule: 'sos',   frequency: 0, dosePerIntake: 1, totalStock: 6 },
+          { id: 'm_rosave',   profile: 'mummy', name: 'Rosave 10',           purpose: 'Cholesterol Control',            type: 'tablet', packSize: 15, schedule: 'daily', frequency: 1, dosePerIntake: 1, totalStock: 11 },
+          { id: 'm_dapanorm', profile: 'mummy', name: 'Dapanorm Trio Forte', purpose: 'Diabetes / Blood Sugar',         type: 'tablet', packSize: 10, schedule: 'daily', frequency: 1, dosePerIntake: 1, totalStock: 10 }
+        ];
+      }
+
+      // ---------- Date & Math Helpers ----------
+      function formatYMD(date) {
+        var y = date.getFullYear();
+        var m = String(date.getMonth() + 1).padStart(2, '0');
+        var d = String(date.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function parseYMD(ymd) {
+        var parts = String(ymd || '').split('-').map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return new Date();
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function diffDays(fromYMD, toYMD) {
+        return Math.floor((parseYMD(toYMD) - parseYMD(fromYMD)) / (1000 * 60 * 60 * 24));
+      }
+
+      function isPastDeductTime(nowDate, timeStr) {
+        var parts = String(timeStr || '09:00').split(':').map(Number);
+        var hh = Number.isNaN(parts[0]) ? 9 : parts[0];
+        var mm = Number.isNaN(parts[1]) ? 0 : parts[1];
+        return (nowDate.getHours() * 60 + nowDate.getMinutes()) >= (hh * 60 + mm);
+      }
+
+      function formatShortDate(date) {
+        try {
+          return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        } catch (e) {
+          return formatYMD(date);
+        }
+      }
+
+      function roundNum(n) { return Math.round(Number(n || 0) * 100) / 100; }
+      function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // ---------- Application State ----------
+      function createDefaultState() {
+        return {
+          medicines: getBaseMedicines(),
+          settings: {
+            profileNames: { papa: DEFAULT_SETTINGS.profileNames.papa, mummy: DEFAULT_SETTINGS.profileNames.mummy },
+            deductTime: DEFAULT_SETTINGS.deductTime,
+            warnDays: DEFAULT_SETTINGS.warnDays,
+            critDays: DEFAULT_SETTINGS.critDays,
+            theme: DEFAULT_SETTINGS.theme,
+            fontFamily: DEFAULT_SETTINGS.fontFamily,
+            fontSize: DEFAULT_SETTINGS.fontSize
+          },
+          activeTab: 'overall',
+          lastDeductDate: formatYMD(new Date()),
+          simOffsetDays: 0
+        };
+      }
+
+      var state = createDefaultState();
+      var searchQuery = '';
+      var alertsExpanded = true;
+      var confirmDeleteId = null;
+
+      function getEffectiveNow() {
+        var now = new Date();
+        if (state.simOffsetDays > 0) now.setDate(now.getDate() + state.simOffsetDays);
+        return now;
+      }
+
+      function getProfileDisplayName(profileKey) {
+        var names = state.settings.profileNames || DEFAULT_SETTINGS.profileNames;
+        return profileKey === 'papa' ? (names.papa || 'Papaji') : (names.mummy || 'Mummy');
+      }
+
+      // ---------- Persistent Storage (localStorage + IndexedDB Mirror) ----------
+      function openIDB() {
+        return new Promise(function (resolve, reject) {
+          try {
+            if (typeof indexedDB === 'undefined' || !indexedDB) return reject(new Error('No IDB'));
+            var req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = function () {
+              var db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error); };
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function saveToIDB(payload) {
+        try {
+          openIDB().then(function (db) {
+            try {
+              var tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).put(payload, STORAGE_KEY);
+            } catch (e) {}
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      function loadFromIDB() {
+        try {
+          return openIDB().then(function (db) {
+            return new Promise(function (resolve) {
+              try {
+                var tx = db.transaction(IDB_STORE, 'readonly');
+                var req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+                req.onsuccess = function () { resolve(req.result || null); };
+                req.onerror = function () { resolve(null); };
+              } catch (e) {
+                resolve(null);
+              }
+            });
+          }).catch(function () { return null; });
+        } catch (e) {
+          return Promise.resolve(null);
+        }
+      }
+
+      function clearIDB() {
+        try {
+          openIDB().then(function (db) {
+            try {
+              var tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).delete(STORAGE_KEY);
+            } catch (e) {}
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      function persistState() {
+        var serialized = '';
+        try {
+          serialized = JSON.stringify(state);
+        } catch (err) {
+          return;
+        }
+        try {
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+        } catch (err) {}
+        saveToIDB(serialized);
+      }
+
+      window.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          persistState();
+        } else if (document.visibilityState === 'visible') {
+          runAutoDeduction(false);
+          updateClock();
+        }
+      });
+      window.addEventListener('focus', function () {
+        runAutoDeduction(false);
+        updateClock();
+      });
+      window.addEventListener('pagehide', persistState);
+      window.addEventListener('beforeunload', persistState);
+
+      // ---------- Stock & Dosage Calculations ----------
+      function formatStockDisplay(totalStock, packSize, type) {
+        var cfg = TYPE_CONFIG[type] || TYPE_CONFIG.tablet;
+        var safeTotal = Math.max(0, roundNum(totalStock));
+        var safePack = Math.max(1, Number(packSize) || 1);
+        var packs = Math.floor(safeTotal / safePack);
+        var loose = roundNum(safeTotal - packs * safePack);
+        var packWord = packs === 1 ? cfg.packSing : cfg.packPlur;
+        var unitWord = loose === 1 ? cfg.unitSing : cfg.unitPlur;
+        return packs + ' ' + packWord + ' · ' + loose + ' ' + unitWord;
+      }
+
+      function getDailyUsage(med) {
+        if (med.schedule === 'sos') return 0;
+        return roundNum(Number(med.frequency || 0) * Number(med.dosePerIntake || 1));
+      }
+
+      function getDaysLeft(med) {
+        if (med.schedule === 'sos') return Number(med.totalStock) > 0 ? 999 : 0;
+        var daily = getDailyUsage(med);
+        if (daily <= 0) return 999;
+        return Math.floor(Math.max(0, Number(med.totalStock) || 0) / daily);
+      }
+
+      function getFreqLabel(med) {
+        if (med.schedule === 'sos') return 'SOS (Manual)';
+        var f = Number(med.frequency);
+        if (f === 1) return 'Once/day';
+        if (f === 2) return 'Twice/day';
+        if (f === 3) return 'Thrice/day';
+        if (f === 0.5) return 'Half/day';
+        return f + 'x/day';
+      }
+
+      function getStatusInfo(med) {
+        var critDays = Number(state.settings.critDays) || 3;
+        var warnDays = Number(state.settings.warnDays) || 7;
+        var stock = Number(med.totalStock) || 0;
+
+        if (med.schedule === 'sos') {
+          if (stock <= 0) {
+            return {
+              level: 'out',
+              label: 'SOS · Out of Stock',
+              pillClass: 'bg-rose-950 text-white border-rose-900',
+              barClass: 'bg-rose-700'
+            };
+          }
+          return {
+            level: 'sos',
+            label: 'SOS · In Stock',
+            pillClass: 'bg-sky-50 text-sky-700 border-sky-200',
+            barClass: 'bg-sky-500'
+          };
+        }
+
+        if (stock <= 0) {
+          return {
+            level: 'out',
+            label: 'Out of Stock',
+            pillClass: 'bg-rose-950 text-white border-rose-900',
+            barClass: 'bg-rose-700'
+          };
+        }
+
+        var daysLeft = getDaysLeft(med);
+        if (daysLeft <= 0) {
+          return {
+            level: 'out',
+            label: 'Out of Stock',
+            pillClass: 'bg-rose-950 text-white border-rose-900',
+            barClass: 'bg-rose-700'
+          };
+        }
+        if (daysLeft <= critDays) {
+          return {
+            level: 'critical',
+            label: critDays + '-Day Critical',
+            pillClass: 'bg-rose-100 text-rose-700 border-rose-200',
+            barClass: 'bg-rose-500'
+          };
+        }
+        if (daysLeft <= warnDays) {
+          return {
+            level: 'warning',
+            label: warnDays + '-Day Alert',
+            pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
+            barClass: 'bg-amber-500'
+          };
+        }
+        return {
+          level: 'in_stock',
+          label: 'In Stock',
+          pillClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          barClass: 'bg-emerald-500'
+        };
+      }
+
+      // ---------- Multi-Day Catch-Up Auto-Deduction Engine ----------
+      function runAutoDeduction(forceSim) {
+        var now = getEffectiveNow();
+        var eligibleDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        if (!forceSim && !isPastDeductTime(now, state.settings.deductTime)) {
+          eligibleDate.setDate(eligibleDate.getDate() - 1);
+        }
+
+        var eligibleYMD = formatYMD(eligibleDate);
+        if (!state.lastDeductDate) {
+          state.lastDeductDate = formatYMD(now);
+          persistState();
+          return;
+        }
+
+        var daysToDeduct = diffDays(state.lastDeductDate, eligibleYMD);
+        if (daysToDeduct <= 0) return;
+
+        state.medicines.forEach(function (med) {
+          if (med.schedule === 'sos') return;
+          var daily = getDailyUsage(med);
+          if (daily > 0) {
+            med.totalStock = Math.max(0, roundNum(med.totalStock - daysToDeduct * daily));
+          }
+        });
+
+        state.lastDeductDate = eligibleYMD;
+        persistState();
+        renderAll();
+        showToast('Auto-updated stock for ' + daysToDeduct + ' day' + (daysToDeduct === 1 ? '' : 's'));
+      }
+
+      // ---------- Appearance & Editable Names ----------
+      function applyAppearance() {
+        var root = document.documentElement;
+        root.setAttribute('data-theme', state.settings.theme || 'mint');
+        root.setAttribute('data-font', state.settings.fontFamily || 'sans');
+        root.setAttribute('data-size', state.settings.fontSize || 'md');
+
+        var pPapa = getProfileDisplayName('papa');
+        var pMummy = getProfileDisplayName('mummy');
+
+        document.title = 'MedStock — Home Medicine Stock Tracker';
+        if ($('headerAppName')) $('headerAppName').textContent = 'MedStock';
+        if ($('splashAppName')) $('splashAppName').textContent = 'MedStock';
+        if ($('tabLabelPapa')) $('tabLabelPapa').textContent = pPapa;
+        if ($('tabLabelMummy')) $('tabLabelMummy').textContent = pMummy;
+        if ($('optProfilePapa')) $('optProfilePapa').textContent = pPapa;
+        if ($('optProfileMummy')) $('optProfileMummy').textContent = pMummy;
+
+        if ($('settingProfilePapa')) $('settingProfilePapa').value = pPapa;
+        if ($('settingProfileMummy')) $('settingProfileMummy').value = pMummy;
+        if ($('settingDeductTime')) $('settingDeductTime').value = state.settings.deductTime || '09:00';
+        if ($('settingWarnDays')) $('settingWarnDays').value = state.settings.warnDays;
+        if ($('settingCritDays')) $('settingCritDays').value = state.settings.critDays;
+        if ($('settingFontFamily')) $('settingFontFamily').value = state.settings.fontFamily || 'sans';
+
+        document.querySelectorAll('.theme-swatch').forEach(function (btn) {
+          var active = btn.dataset.themeChoice === state.settings.theme;
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-brand-500', active);
+          btn.classList.toggle('bg-brand-50', active);
+        });
+
+        document.querySelectorAll('.size-btn').forEach(function (btn) {
+          var active = btn.dataset.sizeChoice === state.settings.fontSize;
+          btn.classList.toggle('bg-brand-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('border-brand-600', active);
+        });
+      }
+
+      // ---------- Live Clock ----------
+      function updateClock() {
+        var now = getEffectiveNow();
+        var dateStr = formatYMD(now);
+        var timeStr = now.toTimeString().slice(0, 8);
+        try {
+          dateStr = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+          timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+        } catch (e) {}
+        if ($('liveClock')) $('liveClock').textContent = dateStr + ' • ' + timeStr;
+
+        var simBadge = $('simBadge');
+        if (simBadge) {
+          if (state.simOffsetDays > 0) {
+            simBadge.textContent = '+' + state.simOffsetDays + 'd';
+            simBadge.classList.remove('hidden');
+          } else {
+            simBadge.classList.add('hidden');
+          }
+        }
+      }
+
+      // ---------- Toast Notification ----------
+      function showToast(message, undoCallback) {
+        var container = $('toastContainer');
+        if (!container) return;
+        var toast = document.createElement('div');
+        toast.className = 'toast-enter pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-xl';
+
+        var textSpan = document.createElement('span');
+        textSpan.textContent = message;
+        toast.appendChild(textSpan);
+
+        if (typeof undoCallback === 'function') {
+          var undoBtn = document.createElement('button');
+          undoBtn.type = 'button';
+          undoBtn.className = 'px-2.5 py-1 rounded-lg bg-brand-500/25 text-brand-100 hover:bg-brand-500/40 font-semibold shrink-0 transition';
+          undoBtn.textContent = 'Undo';
+          undoBtn.addEventListener('click', function () {
+            undoCallback();
+            toast.remove();
+          });
+          toast.appendChild(undoBtn);
+        }
+
+        container.appendChild(toast);
+        setTimeout(function () { if (toast.parentNode) toast.remove(); }, 3800);
+      }
+
+      // ---------- Tab Switching with Simple Horizontal Slide ----------
+      function switchTab(newTab, direction) {
+        if (newTab === state.activeTab) return;
+        var oldIdx = TAB_ORDER.indexOf(state.activeTab);
+        var newIdx = TAB_ORDER.indexOf(newTab);
+        var dir = direction || (newIdx > oldIdx ? 'next' : 'prev');
+
+        state.activeTab = newTab;
+        confirmDeleteId = null;
+        persistState();
+        renderAll();
+
+        var pageEl = $('pageContent');
+        if (pageEl) {
+          pageEl.classList.remove('animate-slide-next', 'animate-slide-prev');
+          void pageEl.offsetWidth;
+          pageEl.classList.add(dir === 'next' ? 'animate-slide-next' : 'animate-slide-prev');
+        }
+      }
+
+      // ---------- Render Functions ----------
+      function renderTabs() {
+        var papaCount = state.medicines.filter(function (m) { return m.profile === 'papa'; }).length;
+        var mummyCount = state.medicines.filter(function (m) { return m.profile === 'mummy'; }).length;
+        if ($('countOverall')) $('countOverall').textContent = state.medicines.length;
+        if ($('countPapa')) $('countPapa').textContent = papaCount;
+        if ($('countMummy')) $('countMummy').textContent = mummyCount;
+
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          var isCurrent = btn.dataset.tab === state.activeTab;
+          btn.className = isCurrent
+            ? 'tab-btn py-2 text-sm font-semibold rounded-lg flex items-center justify-center gap-1.5 bg-white text-brand-700 shadow-xs transition'
+            : 'tab-btn py-2 text-sm font-semibold rounded-lg flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-700 transition';
+        });
+
+        document.querySelectorAll('.page-dot').forEach(function (dot) {
+          var isCurrent = dot.dataset.dot === state.activeTab;
+          dot.className = isCurrent
+            ? 'page-dot h-1.5 w-5 rounded-full bg-brand-600 transition-all duration-300'
+            : 'page-dot h-1.5 w-1.5 rounded-full bg-slate-300 transition-all duration-300';
+        });
+      }
+
+      function renderStatsAndAlerts() {
+        var scoped = state.activeTab === 'overall'
+          ? state.medicines
+          : state.medicines.filter(function (m) { return m.profile === state.activeTab; });
+
+        var warnDays = Number(state.settings.warnDays) || 7;
+        var critDays = Number(state.settings.critDays) || 3;
+
+        var inStockCount = 0;
+        var alertCount = 0;
+        var criticalCount = 0;
+
+        scoped.forEach(function (m) {
+          var st = getStatusInfo(m);
+          if (st.level === 'out' || st.level === 'critical') {
+            criticalCount += 1;
+          } else if (st.level === 'warning') {
+            alertCount += 1;
+          } else {
+            inStockCount += 1;
+          }
+        });
+
+        if ($('statTotal')) $('statTotal').textContent = scoped.length;
+        if ($('statInStock')) $('statInStock').textContent = inStockCount;
+        if ($('statAlert')) $('statAlert').textContent = alertCount;
+        if ($('statAlertLabel')) $('statAlertLabel').textContent = warnDays + '-Day Alert';
+        if ($('statCritical')) $('statCritical').textContent = criticalCount;
+        if ($('statCriticalLabel')) $('statCriticalLabel').textContent = 'Critical/Out';
+
+        var alertCenter = $('alertCenter');
+        var alertList = $('alertList');
+        var alertCountBadge = $('alertCountBadge');
+        if (!alertCenter || !alertList || !alertCountBadge) return;
+
+        var alerts = scoped
+          .map(function (m) { return { med: m, status: getStatusInfo(m), days: getDaysLeft(m) }; })
+          .filter(function (item) {
+            return item.status.level === 'out' || item.status.level === 'critical' || item.status.level === 'warning';
+          })
+          .sort(function (a, b) { return a.days - b.days; });
+
+        if (alerts.length === 0) {
+          alertCenter.classList.add('hidden');
+          return;
+        }
+
+        alertCenter.classList.remove('hidden');
+        alertCountBadge.textContent = alerts.length;
+
+        var hasCritical = alerts.some(function (a) { return a.status.level === 'out' || a.status.level === 'critical'; });
+        alertCenter.className = 'rounded-2xl border overflow-hidden shadow-xs bg-white ' + (hasCritical ? 'border-rose-200' : 'border-amber-200');
+        alertCountBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full ' + (hasCritical ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800');
+
+        alertList.innerHTML = alerts.map(function (item) {
+          var med = item.med;
+          var status = item.status;
+          var days = item.days;
+          var isOut = status.level === 'out';
+          var isCrit = status.level === 'critical';
+          var badgeColor = isOut
+            ? 'bg-rose-950 text-white'
+            : (isCrit ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800');
+          var tagText = isOut
+            ? 'Out of Stock'
+            : (isCrit ? critDays + '-Day Critical • ' + days + 'd' : warnDays + '-Day Alert • ' + days + 'd');
+
+          var profileBadge = state.activeTab === 'overall'
+            ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">' + escapeHtml(getProfileDisplayName(med.profile)) + '</span>'
+            : '';
+
+          return (
+            '<div class="py-2.5 flex items-center justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="text-xs font-bold text-slate-800 truncate">' + escapeHtml(med.name) + '</span>' +
+                  profileBadge +
+                '</div>' +
+                '<p class="text-[11px] text-slate-500 mt-0.5">' + formatStockDisplay(med.totalStock, med.packSize, med.type) + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+                '<span class="text-[10px] font-bold px-2 py-1 rounded-full ' + badgeColor + '">' + tagText + '</span>' +
+                '<button data-restock-id="' + escapeHtml(med.id) + '" type="button" class="text-xs font-semibold text-brand-700 hover:underline">Refill</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        alertList.style.display = alertsExpanded ? 'block' : 'none';
+      }
+
+      function renderMedicines() {
+        var container = $('medicineList');
+        var emptyState = $('emptyState');
+        if (!container || !emptyState) return;
+
+        var filtered = state.activeTab === 'overall'
+          ? state.medicines.slice()
+          : state.medicines.filter(function (m) { return m.profile === state.activeTab; });
+
+        if (searchQuery.trim() !== '') {
+          var q = searchQuery.toLowerCase();
+          filtered = filtered.filter(function (m) {
+            return m.name.toLowerCase().includes(q) ||
+              (state.activeTab !== 'overall' && (m.purpose || '').toLowerCase().includes(q));
+          });
+        }
+
+        filtered.sort(function (a, b) { return getDaysLeft(a) - getDaysLeft(b); });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        var todayNow = getEffectiveNow();
+
+        container.innerHTML = filtered.map(function (med) {
+          var cfg = TYPE_CONFIG[med.type] || TYPE_CONFIG.tablet;
+          var isSOS = med.schedule === 'sos';
+          var daysLeft = getDaysLeft(med);
+          var status = getStatusInfo(med);
+          var daily = getDailyUsage(med);
+
+          var rightSubtext = '';
+          if (isSOS) {
+            rightSubtext = Number(med.totalStock) <= 0 ? 'Out of stock' : 'Manual update only';
+          } else if (Number(med.totalStock) <= 0 || daysLeft <= 0) {
+            rightSubtext = 'Out of stock today';
+          } else {
+            var runOutDate = new Date(todayNow);
+            runOutDate.setDate(runOutDate.getDate() + daysLeft);
+            rightSubtext = daysLeft + ' day' + (daysLeft === 1 ? '' : 's') + ' left • Runs out ' + formatShortDate(runOutDate);
+          }
+
+          // Hide "Medicine is for" in Overall tab; show ONLY in Papaji & Mummy tabs
+          var contextBadge = state.activeTab === 'overall'
+            ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ' + (med.profile === 'mummy' ? 'bg-pink-50 text-pink-700 border border-pink-200' : 'bg-sky-50 text-sky-700 border border-sky-200') + '">' + escapeHtml(getProfileDisplayName(med.profile)) + '</span>'
+            : (med.purpose ? '<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-100">For: ' + escapeHtml(med.purpose) + '</span>' : '');
+
+          var isConfirmingDelete = confirmDeleteId === med.id;
+
+          var primaryDoseBtn = isSOS
+            ? '<button data-take-sos-id="' + escapeHtml(med.id) + '" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 active:scale-95 transition">Take (-1)</button>'
+            : '<button data-missed-id="' + escapeHtml(med.id) + '" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 active:scale-95 transition">Missed (+1)</button>';
+
+          var rightActions = isConfirmingDelete
+            ? (
+              '<div class="flex items-center gap-1.5 bg-rose-50 px-2.5 py-1 rounded-xl border border-rose-200">' +
+                '<span class="text-[11px] font-semibold text-rose-700">Delete?</span>' +
+                '<button data-confirm-delete-id="' + escapeHtml(med.id) + '" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-rose-600 text-white hover:bg-rose-700">Yes</button>' +
+                '<button data-cancel-delete="1" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold text-slate-600 bg-white border border-slate-200">No</button>' +
+              '</div>'
+            )
+            : (
+              '<div class="flex items-center gap-1">' +
+                '<button data-edit-id="' + escapeHtml(med.id) + '" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Edit</button>' +
+                '<button data-delete-id="' + escapeHtml(med.id) + '" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">Delete</button>' +
+              '</div>'
+            );
+
+          return (
+            '<article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden hover:border-slate-300 transition">' +
+              '<div class="h-1 w-full ' + status.barClass + '"></div>' +
+              '<div class="p-4">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<div class="flex items-center gap-2 flex-wrap">' +
+                      '<h3 class="text-base font-bold text-slate-900 leading-snug">' + escapeHtml(med.name) + '</h3>' +
+                      contextBadge +
+                    '</div>' +
+                    '<p class="text-xs text-slate-500 mt-0.5">' +
+                      cfg.label + ' • ' + getFreqLabel(med) + (isSOS ? '' : ' (' + med.dosePerIntake + ' ' + (med.dosePerIntake === 1 ? cfg.unitSing : cfg.unitPlur) + '/dose)') +
+                    '</p>' +
+                  '</div>' +
+                  '<span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border ' + status.pillClass + '">' +
+                    status.label +
+                  '</span>' +
+                '</div>' +
+
+                '<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">' +
+                  '<div>' +
+                    '<p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Available Stock</p>' +
+                    '<p class="text-base font-bold text-slate-900 mt-0.5">' + formatStockDisplay(med.totalStock, med.packSize, med.type) + '</p>' +
+                  '</div>' +
+                  '<div class="sm:text-right">' +
+                    '<p class="text-xs font-medium text-slate-600">' + rightSubtext + '</p>' +
+                    '<p class="text-[11px] text-slate-400">' + med.packSize + ' ' + cfg.unitPlur + '/' + cfg.packSing + (isSOS ? ' • No auto-deduct' : ' • Uses ' + daily + ' ' + (daily === 1 ? cfg.unitSing : cfg.unitPlur) + '/day') + '</p>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">' +
+                  '<div class="flex items-center gap-2">' +
+                    primaryDoseBtn +
+                    '<button data-restock-id="' + escapeHtml(med.id) + '" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100 active:scale-95 transition">+ Refill</button>' +
+                  '</div>' +
+                  rightActions +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        updateClock();
+        renderTabs();
+        renderStatsAndAlerts();
+        renderMedicines();
+      }
+
+      // ---------- Modal Helpers ----------
+      function openModal(id) {
+        var el = $(id);
+        if (el) el.classList.remove('hidden');
+      }
+      function closeModal(id) {
+        var el = $(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      function updateFormTypeLabels() {
+        var type = $('fieldType') ? $('fieldType').value : 'tablet';
+        var cfg = TYPE_CONFIG[type] || TYPE_CONFIG.tablet;
+        if ($('lblPackSize')) $('lblPackSize').textContent = capitalize(cfg.unitPlur) + ' per ' + capitalize(cfg.packSing) + ' *';
+        if ($('lblTotalStock')) $('lblTotalStock').textContent = 'Current Total ' + capitalize(cfg.unitPlur) + ' *';
+        if ($('lblDosePerIntake')) $('lblDosePerIntake').textContent = 'Dose per Intake (' + cfg.unitPlur + ') *';
+        updatePackPreview();
+      }
+
+      function updatePackPreview() {
+        var type = $('fieldType') ? $('fieldType').value : 'tablet';
+        var packSize = Number($('fieldPackSize') ? $('fieldPackSize').value : 1) || 1;
+        var total = Number($('fieldTotalStock') ? $('fieldTotalStock').value : 0) || 0;
+        if ($('packPreview')) $('packPreview').textContent = 'Display preview: ' + formatStockDisplay(total, packSize, type);
+      }
+
+      function syncScheduleFormVisibility() {
+        var isSOS = $('fieldSchedule') && $('fieldSchedule').value === 'sos';
+        if ($('dailyDoseSection')) $('dailyDoseSection').classList.toggle('hidden', isSOS);
+      }
+
+      function openAddModal() {
+        if ($('medModalTitle')) $('medModalTitle').textContent = 'Add Medicine';
+        if ($('medForm')) $('medForm').reset();
+        if ($('fieldId')) $('fieldId').value = '';
+        if ($('fieldProfile')) $('fieldProfile').value = state.activeTab === 'mummy' ? 'mummy' : 'papa';
+        if ($('fieldType')) $('fieldType').value = 'tablet';
+        if ($('fieldPackSize')) $('fieldPackSize').value = 10;
+        if ($('fieldTotalStock')) $('fieldTotalStock').value = 10;
+        if ($('fieldSchedule')) $('fieldSchedule').value = 'daily';
+        if ($('fieldFrequency')) $('fieldFrequency').value = '1';
+        if ($('customFreqWrap')) $('customFreqWrap').classList.add('hidden');
+        if ($('fieldDosePerIntake')) $('fieldDosePerIntake').value = 1;
+        syncScheduleFormVisibility();
+        updateFormTypeLabels();
+        openModal('medModal');
+      }
+
+      function openEditModal(id) {
+        var med = state.medicines.find(function (m) { return m.id === id; });
+        if (!med) return;
+        if ($('medModalTitle')) $('medModalTitle').textContent = 'Edit Medicine';
+        if ($('fieldId')) $('fieldId').value = med.id;
+        if ($('fieldProfile')) $('fieldProfile').value = med.profile;
+        if ($('fieldName')) $('fieldName').value = med.name;
+        if ($('fieldPurpose')) $('fieldPurpose').value = med.purpose || '';
+        if ($('fieldType')) $('fieldType').value = med.type;
+        if ($('fieldPackSize')) $('fieldPackSize').value = med.packSize;
+        if ($('fieldTotalStock')) $('fieldTotalStock').value = med.totalStock;
+        if ($('fieldSchedule')) $('fieldSchedule').value = med.schedule === 'sos' ? 'sos' : 'daily';
+        if ($('fieldDosePerIntake')) $('fieldDosePerIntake').value = med.dosePerIntake || 1;
+
+        var stdFreqs = ['1', '2', '3', '0.5'];
+        if (med.schedule !== 'sos' && stdFreqs.indexOf(String(med.frequency)) !== -1) {
+          if ($('fieldFrequency')) $('fieldFrequency').value = String(med.frequency);
+          if ($('customFreqWrap')) $('customFreqWrap').classList.add('hidden');
+        } else if (med.schedule !== 'sos') {
+          if ($('fieldFrequency')) $('fieldFrequency').value = 'custom';
+          if ($('fieldCustomFreq')) $('fieldCustomFreq').value = med.frequency || 1;
+          if ($('customFreqWrap')) $('customFreqWrap').classList.remove('hidden');
+        } else {
+          if ($('fieldFrequency')) $('fieldFrequency').value = '1';
+          if ($('customFreqWrap')) $('customFreqWrap').classList.add('hidden');
+        }
+
+        syncScheduleFormVisibility();
+        updateFormTypeLabels();
+        openModal('medModal');
+      }
+
+      function openRestockModal(id) {
+        var med = state.medicines.find(function (m) { return m.id === id; });
+        if (!med) return;
+        var cfg = TYPE_CONFIG[med.type] || TYPE_CONFIG.tablet;
+        if ($('restockMedId')) $('restockMedId').value = med.id;
+        if ($('restockMedName')) $('restockMedName').textContent = med.name + ' (' + getProfileDisplayName(med.profile) + ')';
+        if ($('lblRestockPacks')) $('lblRestockPacks').textContent = 'Add ' + capitalize(cfg.packPlur) + ' (' + med.packSize + ' ' + cfg.unitPlur + ' each)';
+        if ($('lblRestockLoose')) $('lblRestockLoose').textContent = 'Add Loose ' + capitalize(cfg.unitPlur);
+        if ($('restockPacks')) $('restockPacks').value = 1;
+        if ($('restockLoose')) $('restockLoose').value = 0;
+        updateRestockPreview(med);
+        openModal('restockModal');
+      }
+
+      function updateRestockPreview(med) {
+        var packs = Number($('restockPacks') ? $('restockPacks').value : 0) || 0;
+        var loose = Number($('restockLoose') ? $('restockLoose').value : 0) || 0;
+        var newTotal = roundNum(med.totalStock + packs * med.packSize + loose);
+        if ($('restockSummary')) $('restockSummary').textContent = 'New stock will be: ' + formatStockDisplay(newTotal, med.packSize, med.type);
+      }
+
+      // ---------- Simple Horizontal Swipe Navigation ----------
+      var swipeArea = $('swipeArea');
+      var gestureStartX = 0;
+      var gestureStartY = 0;
+      var isTrackingGesture = false;
+
+      function shouldIgnoreSwipeTarget(target) {
+        return !target || Boolean(target.closest('input, select, textarea, button, a, [role="dialog"]'));
+      }
+
+      function handleSwipeEnd(endX, endY) {
+        if (!isTrackingGesture) return;
+        isTrackingGesture = false;
+
+        var dx = endX - gestureStartX;
+        var dy = endY - gestureStartY;
+
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          var currentIdx = TAB_ORDER.indexOf(state.activeTab);
+          if (dx < 0) {
+            switchTab(TAB_ORDER[(currentIdx + 1) % TAB_ORDER.length], 'next');
+          } else {
+            switchTab(TAB_ORDER[(currentIdx - 1 + TAB_ORDER.length) % TAB_ORDER.length], 'prev');
+          }
+        }
+      }
+
+      if (swipeArea) {
+        swipeArea.addEventListener('touchstart', function (e) {
+          if (e.touches.length !== 1 || shouldIgnoreSwipeTarget(e.target)) return;
+          gestureStartX = e.touches[0].clientX;
+          gestureStartY = e.touches[0].clientY;
+          isTrackingGesture = true;
+        }, { passive: true });
+
+        swipeArea.addEventListener('touchend', function (e) {
+          if (!isTrackingGesture || !e.changedTouches.length) return;
+          handleSwipeEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        }, { passive: true });
+
+        swipeArea.addEventListener('mousedown', function (e) {
+          if (e.button !== 0 || shouldIgnoreSwipeTarget(e.target)) return;
+          gestureStartX = e.clientX;
+          gestureStartY = e.clientY;
+          isTrackingGesture = true;
+        });
+
+        window.addEventListener('mouseup', function (e) {
+          if (!isTrackingGesture) return;
+          handleSwipeEnd(e.clientX, e.clientY);
+        });
+      }
+
+      // ---------- Event Listeners ----------
+      if ($('btnReplaySplash')) {
+        $('btnReplaySplash').addEventListener('click', function () {
+          if (window.MedStockSplash && window.MedStockSplash.play) {
+            window.MedStockSplash.play();
+          }
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
+      });
+
+      if ($('searchInput')) {
+        $('searchInput').addEventListener('input', function (e) {
+          searchQuery = e.target.value;
+          renderMedicines();
+        });
+      }
+
+      if ($('toggleAlertsBtn')) {
+        $('toggleAlertsBtn').addEventListener('click', function () {
+          alertsExpanded = !alertsExpanded;
+          if ($('alertList')) $('alertList').style.display = alertsExpanded ? 'block' : 'none';
+          if ($('alertChevron')) $('alertChevron').classList.toggle('rotate-180', alertsExpanded);
+        });
+      }
+
+      if ($('btnSimulateDay')) {
+        $('btnSimulateDay').addEventListener('click', function () {
+          state.simOffsetDays += 1;
+          runAutoDeduction(true);
+          renderAll();
+        });
+      }
+
+      if ($('btnAddMedicine')) {
+        $('btnAddMedicine').addEventListener('click', openAddModal);
+      }
+
+      if ($('btnSettings')) {
+        $('btnSettings').addEventListener('click', function () {
+          if ($('resetConfirmBox')) $('resetConfirmBox').classList.add('hidden');
+          applyAppearance();
+          openModal('settingsModal');
+        });
+      }
+
+      // Settings Listeners
+      if ($('settingProfilePapa')) {
+        $('settingProfilePapa').addEventListener('input', function (e) {
+          state.settings.profileNames.papa = e.target.value.trim() || 'Papaji';
+          applyAppearance();
+          persistState();
+          renderAll();
+        });
+      }
+
+      if ($('settingProfileMummy')) {
+        $('settingProfileMummy').addEventListener('input', function (e) {
+          state.settings.profileNames.mummy = e.target.value.trim() || 'Mummy';
+          applyAppearance();
+          persistState();
+          renderAll();
+        });
+      }
+
+      if ($('settingDeductTime')) {
+        $('settingDeductTime').addEventListener('change', function (e) {
+          state.settings.deductTime = e.target.value || '09:00';
+          persistState();
+          runAutoDeduction(false);
+          showToast('Deduction time saved');
+        });
+      }
+
+      if ($('settingWarnDays')) {
+        $('settingWarnDays').addEventListener('change', function (e) {
+          var val = Math.max(2, Math.min(60, Number(e.target.value) || 7));
+          state.settings.warnDays = val;
+          if (state.settings.critDays >= state.settings.warnDays) {
+            state.settings.critDays = Math.max(1, state.settings.warnDays - 1);
+            if ($('settingCritDays')) $('settingCritDays').value = state.settings.critDays;
+          }
+          e.target.value = val;
+          persistState();
+          renderAll();
+        });
+      }
+
+      if ($('settingCritDays')) {
+        $('settingCritDays').addEventListener('change', function (e) {
+          var val = Math.max(1, Math.min(30, Number(e.target.value) || 3));
+          state.settings.critDays = val;
+          if (state.settings.warnDays <= state.settings.critDays) {
+            state.settings.warnDays = state.settings.critDays + 1;
+            if ($('settingWarnDays')) $('settingWarnDays').value = state.settings.warnDays;
+          }
+          e.target.value = val;
+          persistState();
+          renderAll();
+        });
+      }
+
+      document.querySelectorAll('.theme-swatch').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.settings.theme = btn.dataset.themeChoice;
+          applyAppearance();
+          persistState();
+        });
+      });
+
+      if ($('settingFontFamily')) {
+        $('settingFontFamily').addEventListener('change', function (e) {
+          state.settings.fontFamily = e.target.value;
+          applyAppearance();
+          persistState();
+        });
+      }
+
+      document.querySelectorAll('.size-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.settings.fontSize = btn.dataset.sizeChoice;
+          applyAppearance();
+          persistState();
+        });
+      });
+
+      if ($('btnResetAppData')) {
+        $('btnResetAppData').addEventListener('click', function () {
+          if ($('resetConfirmBox')) $('resetConfirmBox').classList.remove('hidden');
+        });
+      }
+
+      if ($('btnCancelReset')) {
+        $('btnCancelReset').addEventListener('click', function () {
+          if ($('resetConfirmBox')) $('resetConfirmBox').classList.add('hidden');
+        });
+      }
+
+      if ($('btnConfirmReset')) {
+        $('btnConfirmReset').addEventListener('click', function () {
+          try { window.localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+          clearIDB();
+          state = createDefaultState();
+          applyAppearance();
+          persistState();
+          if ($('resetConfirmBox')) $('resetConfirmBox').classList.add('hidden');
+          closeModal('settingsModal');
+          renderAll();
+          showToast('App data reset to base inventory');
+        });
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () { closeModal(btn.dataset.closeModal); });
+      });
+
+      // Medicine Form Listeners
+      if ($('fieldType')) {
+        $('fieldType').addEventListener('change', function () {
+          var cfg = TYPE_CONFIG[$('fieldType').value];
+          if (cfg && (!$('fieldId') || !$('fieldId').value)) {
+            if ($('fieldPackSize')) $('fieldPackSize').value = cfg.defaultPack;
+            if ($('fieldTotalStock')) $('fieldTotalStock').value = cfg.defaultPack;
+          }
+          updateFormTypeLabels();
+        });
+      }
+      if ($('fieldPackSize')) $('fieldPackSize').addEventListener('input', updatePackPreview);
+      if ($('fieldTotalStock')) $('fieldTotalStock').addEventListener('input', updatePackPreview);
+      if ($('fieldSchedule')) $('fieldSchedule').addEventListener('change', syncScheduleFormVisibility);
+      if ($('fieldFrequency')) {
+        $('fieldFrequency').addEventListener('change', function (e) {
+          if ($('customFreqWrap')) $('customFreqWrap').classList.toggle('hidden', e.target.value !== 'custom');
+        });
+      }
+
+      if ($('medForm')) {
+        $('medForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var id = $('fieldId').value;
+          var schedule = $('fieldSchedule').value === 'sos' ? 'sos' : 'daily';
+          var freqVal = $('fieldFrequency').value;
+          var frequency = schedule === 'sos'
+            ? 0
+            : (freqVal === 'custom' ? Math.max(0.1, Number($('fieldCustomFreq').value) || 1) : Number(freqVal));
+
+          var record = {
+            id: id || 'med_' + Date.now(),
+            profile: $('fieldProfile').value,
+            name: $('fieldName').value.trim(),
+            purpose: $('fieldPurpose').value.trim(),
+            type: $('fieldType').value,
+            packSize: Math.max(1, Number($('fieldPackSize').value) || 10),
+            totalStock: Math.max(0, Number($('fieldTotalStock').value) || 0),
+            schedule: schedule,
+            frequency: frequency,
+            dosePerIntake: Math.max(0.1, Number($('fieldDosePerIntake').value) || 1)
+          };
+
+          if (id) {
+            var idx = state.medicines.findIndex(function (m) { return m.id === id; });
+            if (idx !== -1) state.medicines[idx] = record;
+            showToast('Updated ' + record.name);
+          } else {
+            state.medicines.push(record);
+            showToast('Added ' + record.name);
+          }
+          persistState();
+          closeModal('medModal');
+          renderAll();
+        });
+      }
+
+      // Restock Form Listeners
+      ['restockPacks', 'restockLoose'].forEach(function (inputId) {
+        if ($(inputId)) {
+          $(inputId).addEventListener('input', function () {
+            var med = state.medicines.find(function (m) { return m.id === $('restockMedId').value; });
+            if (med) updateRestockPreview(med);
+          });
+        }
+      });
+
+      if ($('restockForm')) {
+        $('restockForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var med = state.medicines.find(function (m) { return m.id === $('restockMedId').value; });
+          if (!med) return;
+          var packs = Math.max(0, Number($('restockPacks').value) || 0);
+          var loose = Math.max(0, Number($('restockLoose').value) || 0);
+          var added = roundNum(packs * med.packSize + loose);
+          if (added > 0) {
+            med.totalStock = roundNum(med.totalStock + added);
+            persistState();
+            renderAll();
+            showToast('Refill saved for ' + med.name);
+          }
+          closeModal('restockModal');
+        });
+      }
+
+      // Delegated Card & Alert Actions
+      document.addEventListener('click', function (e) {
+        var missedBtn = e.target.closest('[data-missed-id]');
+        if (missedBtn) {
+          var medM = state.medicines.find(function (m) { return m.id === missedBtn.dataset.missedId; });
+          if (!medM) return;
+          var prevStockM = medM.totalStock;
+          var stepM = Number(medM.dosePerIntake) || 1;
+          var cfgM = TYPE_CONFIG[medM.type] || TYPE_CONFIG.tablet;
+          medM.totalStock = roundNum(medM.totalStock + stepM);
+          persistState();
+          renderAll();
+          showToast(
+            'Missed dose added back (+' + stepM + ' ' + (stepM === 1 ? cfgM.unitSing : cfgM.unitPlur) + ')',
+            function () { medM.totalStock = prevStockM; persistState(); renderAll(); }
+          );
+          return;
+        }
+
+        var sosBtn = e.target.closest('[data-take-sos-id]');
+        if (sosBtn) {
+          var medS = state.medicines.find(function (m) { return m.id === sosBtn.dataset.takeSosId; });
+          if (!medS) return;
+          if (Number(medS.totalStock) <= 0) {
+            showToast(medS.name + ' is already out of stock');
+            return;
+          }
+          var prevStockS = medS.totalStock;
+          var stepS = Number(medS.dosePerIntake) || 1;
+          var cfgS = TYPE_CONFIG[medS.type] || TYPE_CONFIG.tablet;
+          medS.totalStock = Math.max(0, roundNum(medS.totalStock - stepS));
+          persistState();
+          renderAll();
+          showToast(
+            'Recorded SOS dose (-' + stepS + ' ' + (stepS === 1 ? cfgS.unitSing : cfgS.unitPlur) + ')',
+            function () { medS.totalStock = prevStockS; persistState(); renderAll(); }
+          );
+          return;
+        }
+
+        var restockBtn = e.target.closest('[data-restock-id]');
+        if (restockBtn) { openRestockModal(restockBtn.dataset.restockId); return; }
+
+        var editBtn = e.target.closest('[data-edit-id]');
+        if (editBtn) { openEditModal(editBtn.dataset.editId); return; }
+
+        var deleteBtn = e.target.closest('[data-delete-id]');
+        if (deleteBtn) {
+          confirmDeleteId = deleteBtn.dataset.deleteId;
+          renderMedicines();
+          return;
+        }
+
+        var cancelDeleteBtn = e.target.closest('[data-cancel-delete]');
+        if (cancelDeleteBtn) {
+          confirmDeleteId = null;
+          renderMedicines();
+          return;
+        }
+
+        var confirmDeleteBtn = e.target.closest('[data-confirm-delete-id]');
+        if (confirmDeleteBtn) {
+          var delId = confirmDeleteBtn.dataset.confirmDeleteId;
+          var medD = state.medicines.find(function (m) { return m.id === delId; });
+          state.medicines = state.medicines.filter(function (m) { return m.id !== delId; });
+          confirmDeleteId = null;
+          persistState();
+          renderAll();
+          if (medD) showToast('Deleted ' + medD.name);
+        }
+      });
+
+      // ---------- Hydrate State Safely & Initialize ----------
+      function applyParsedState(raw) {
+        try {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            var pSettings = parsed.settings || {};
+            var pNames = pSettings.profileNames || {};
+            state = {
+              medicines: Array.isArray(parsed.medicines) ? parsed.medicines : getBaseMedicines(),
+              settings: {
+                profileNames: {
+                  papa: pNames.papa || DEFAULT_SETTINGS.profileNames.papa,
+                  mummy: pNames.mummy || DEFAULT_SETTINGS.profileNames.mummy
+                },
+                deductTime: pSettings.deductTime || DEFAULT_SETTINGS.deductTime,
+                warnDays: Number(pSettings.warnDays) || DEFAULT_SETTINGS.warnDays,
+                critDays: Number(pSettings.critDays) || DEFAULT_SETTINGS.critDays,
+                theme: pSettings.theme || DEFAULT_SETTINGS.theme,
+                fontFamily: pSettings.fontFamily || DEFAULT_SETTINGS.fontFamily,
+                fontSize: pSettings.fontSize || DEFAULT_SETTINGS.fontSize
+              },
+              activeTab: TAB_ORDER.indexOf(parsed.activeTab) !== -1 ? parsed.activeTab : 'overall',
+              lastDeductDate: parsed.lastDeductDate || formatYMD(new Date()),
+              simOffsetDays: Number(parsed.simOffsetDays) || 0
+            };
+            return true;
+          }
+        } catch (err) {}
+        return false;
+      }
+
+      function initApp() {
+        var loaded = false;
+        try {
+          var rawLocal = window.localStorage.getItem(STORAGE_KEY);
+          if (rawLocal) loaded = applyParsedState(rawLocal);
+        } catch (err) {}
+
+        // Render immediately so clock, counts, and cards never stall
+        applyAppearance();
+        runAutoDeduction(false);
+        renderAll();
+
+        // Fallback check against IndexedDB if localStorage was empty
+        if (!loaded) {
+          loadFromIDB().then(function (rawIDB) {
+            if (rawIDB && applyParsedState(rawIDB)) {
+              applyAppearance();
+              runAutoDeduction(false);
+              renderAll();
+            } else {
+              persistState();
+            }
+          });
+        }
+
+        setInterval(updateClock, 1000);
+        setInterval(function () { runAutoDeduction(false); }, 60000);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
