@@ -24,16 +24,44 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Capacitor & Asset Tool
-        run: |
-          npm install
-          npm install -D @capacitor/assets
+      - name: Install Capacitor
+        run: npm install
 
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Generate Android Launcher Icons
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#115E59'
+      - name: Force Replace Android Launcher Icons
+        run: |
+          pip install pillow
+          python3 -c '
+          import glob, os, shutil, sys
+          from PIL import Image
+
+          imgs = [f for f in glob.glob("assets/*") if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
+          if not imgs:
+              print("ERROR: No image found in assets/ folder!")
+              sys.exit(1)
+
+          src = Image.open(imgs[0]).convert("RGBA")
+          res_dir = "android/app/src/main/res"
+
+          anydpi = os.path.join(res_dir, "mipmap-anydpi-v26")
+          if os.path.exists(anydpi):
+              shutil.rmtree(anydpi)
+
+          count = 0
+          for root, _, files in os.walk(res_dir):
+              for f in files:
+                  if f in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                      path = os.path.join(root, f)
+                      size = Image.open(path).size
+                      src.resize(size, Image.Resampling.LANCZOS).save(path, "PNG")
+                      count += 1
+
+          print(f"SUCCESS: Replaced {count} icon files using {imgs[0]}")
+          if count == 0:
+              sys.exit(1)
+          '
 
       - name: Sync web files to Android
         run: npx cap sync android
